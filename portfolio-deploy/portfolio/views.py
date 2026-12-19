@@ -1,6 +1,6 @@
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import send_mail
+from django.core.mail import EmailMessage
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_POST
 
@@ -23,14 +23,14 @@ def contact(request):
         return redirect("/#contact")
 
     try:
-        send_mail(
+        email = EmailMessage(
             subject=f"[Portfolio Contact] {subject}",
-            message=f"From: {name}\nEmail: {sender_email}\n\n{message}",
+            body=f"From: {name}\nEmail: {sender_email}\n\n{message}",
             from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.CONTACT_RECEIVER],
-            fail_silently=False,
+            to=[settings.CONTACT_RECEIVER],
             reply_to=[sender_email],
         )
+        email.send(fail_silently=False)
         messages.success(request, "Your message was sent successfully. Thank you for reaching out!")
     except Exception:
         messages.error(request, "Your message could not be sent right now. Please email me directly instead.")
