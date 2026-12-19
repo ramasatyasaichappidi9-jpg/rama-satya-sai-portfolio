@@ -16,7 +16,7 @@ def contact(request):
 
     if not all([name, sender_email, subject, message]):
         messages.error(request, "Please complete every field before sending.")
-        return redirect("home#contact")
+        return redirect("/#contact")
 
     if len(name) > 120 or len(sender_email) > 254 or len(subject) > 180 or len(message) > 5000:
         messages.error(request, "One or more fields are too long. Please shorten your message.")
