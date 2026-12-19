@@ -3,6 +3,7 @@ services:
     name: rama-satya-sai-portfolio
     runtime: python
     plan: free
+    rootDir: .
     buildCommand: bash build.sh
     startCommand: gunicorn portfolio_site.wsgi:application
     envVars:
